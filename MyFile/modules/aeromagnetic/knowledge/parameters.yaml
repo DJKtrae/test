@@ -1,0 +1,17 @@
+module: aeromagnetic
+version: v0.1.0
+
+plotting:
+  default_interpolation_method: cubic
+  default_grid_points_x: 200
+  default_grid_points_y: 200
+  default_fill_level_method: cumulative_freq
+  default_fill_level_count: 15
+  default_colormap: viridis
+
+filtering:
+  default_value_column: value
+  supported_categories:
+    - cleaning
+    - smoothing
+    - frequency

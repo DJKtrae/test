@@ -1,0 +1,330 @@
+workflow_id: aeromagnetic_processing_v1
+name: 航磁滤波插值绘图流程
+domain: aeromagnetic
+version: v0.1.0
+
+description: >
+  JSON-driven workflow for aeromagnetic filtering, interpolation and plotting.
+  Web and Agent must call skills or the three tool scripts; operators remain
+  internal implementation code.
+
+workflow_templates:
+  - id: series_filter_only
+    name: 单列序列滤波
+    intent:
+      - 用户只要求滤波、去噪、平滑原始点序列，不要求插值或绘图。
+      - 输入是点表 CSV，值列通常为 plot_value、Mag0、MagF0、MagComp0 或 MagCompFilter0。
+    steps:
+      - id: filtering
+        tool: modules/aeromagnetic/tools/filtering/run_from_json.py
+        skill_ref: Filtering-skills
+        job_example: modules/aeromagnetic/tools/filtering/examples/filter-series-median.json
+        output_contract:
+          csv: Output/aeromagnetic_tools/filtering/series_median.csv
+    validation:
+      - output CSV exists and row_count matches the input row count unless the selected filter intentionally removes rows.
+      - filtered_columns contains the requested value column.
+
+  - id: grid_filter_only
+    name: 网格滤波
+    intent:
+      - 用户已有 grid_csv，只要求对网格值做高斯/中值等空间滤波。
+      - 输入必须包含 x/y/value 或明确字段映射。
+    steps:
+      - id: grid_filtering
+        tool: modules/aeromagnetic/tools/filtering/run_from_json.py
+        skill_ref: Filtering-skills
+        job_example: modules/aeromagnetic/tools/filtering/examples/filter-grid-gaussian.json
+        output_contract:
+          csv: Output/aeromagnetic_tools/filtering/grid_gaussian.csv
+    validation:
+      - output CSV exists.
+      - output preserves x/y/value columns and non-empty numeric values.
+
+  - id: interpolation_only
+    name: 点数据插值成网格
+    intent:
+      - 用户只要求插值、网格化、点转面，不要求滤波或绘图。
+      - 输入是点表 CSV，输出是 grid CSV。
+    steps:
+      - id: interpolation
+        tool: modules/aeromagnetic/tools/interpolation/run_from_json.py
+        skill_ref: interpolation-json
+        job_example: modules/aeromagnetic/tools/interpolation/examples/interpolate-hc-single.json
+        output_contract:
+          csv: Output/aeromagnetic_tools/interpolation/hc_plot_value_grid.csv
+    validation:
+      - output_csv exists.
+      - interpolated_columns contains the requested value column.
+      - grid row count is greater than zero.
+
+  - id: filter_then_interpolate
+    name: 先滤波再插值
+    intent:
+      - 用户要求先对原始点值去噪/平滑，再用滤波结果插值成网格。
+      - 适合原始点数据质量较差但最终需要等值线或网格成果的任务。
+    steps:
+      - id: filtering
+        tool: modules/aeromagnetic/tools/filtering/run_from_json.py
+        skill_ref: Filtering-skills
+        job_example: modules/aeromagnetic/tools/filtering/examples/filter-series-median.json
+        output_contract:
+          csv: Output/aeromagnetic_tools/filtering/series_median.csv
+      - id: interpolation
+        tool: modules/aeromagnetic/tools/interpolation/run_from_json.py
+        skill_ref: interpolation-json
+        input_from: filtering.output.csv
+        job_example: modules/aeromagnetic/tools/interpolation/examples/interpolate-hc-single.json
+        output_contract:
+          csv: Output/aeromagnetic_tools/interpolation/filtered_grid.csv
+    validation:
+      - filtering output CSV exists before interpolation starts.
+      - interpolation input_csv must be the filtering output CSV.
+      - interpolation value_column must be the filtered value column.
+
+  - id: interpolate_then_grid_filter
+    name: 先插值再网格滤波
+    intent:
+      - 用户要求先把点数据插值成规则网格，再对网格结果做平滑滤波。
+      - 适合等值线图过碎、网格噪声较多或需要平滑面的任务。
+    steps:
+      - id: interpolation
+        tool: modules/aeromagnetic/tools/interpolation/run_from_json.py
+        skill_ref: interpolation-json
+        job_example: modules/aeromagnetic/tools/interpolation/examples/interpolate-hc-single.json
+        output_contract:
+          csv: Output/aeromagnetic_tools/interpolation/hc_plot_value_grid.csv
+      - id: grid_filtering
+        tool: modules/aeromagnetic/tools/filtering/run_from_json.py
+        skill_ref: Filtering-skills
+        input_from: interpolation.output.csv
+        job_example: modules/aeromagnetic/tools/filtering/examples/filter-grid-gaussian.json
+        output_contract:
+          csv: Output/aeromagnetic_tools/filtering/interpolated_grid_gaussian.csv
+    validation:
+      - grid_filtering input.data_kind must be grid.
+      - grid_filtering input.columns.x/y must match interpolation output coordinate columns.
+      - filtered grid CSV exists and remains plottable by plot_contour_map.
+
+  - id: raw_original_sample_plot
+    name: 原始样点分级散点图
+    intent:
+      - 用户要求原始数据绘图、原始样点图、点值按色级显示。
+      - 不做插值，不做等值线。
+    steps:
+      - id: original_sample_preview
+        tool: modules/aeromagnetic/tools/plotting/run_from_json.py
+        skill_ref: Plot_pipline
+        job_example: modules/aeromagnetic/tools/plotting/examples/plot-original-sample-preview.json
+      - id: original_sample_full
+        tool: modules/aeromagnetic/tools/plotting/run_from_json.py
+        skill_ref: Plot_pipline
+        job_example: modules/aeromagnetic/tools/plotting/examples/plot-original-sample-full.json
+        run_when:
+          - user_requests_full_or_report_output
+    validation:
+      - plot.metadata.image_paths.png exists.
+      - value_field must exist; if plot_value is absent, use explicit magnetic columns such as Mag0, MagF0, MagComp0 or MagCompFilter0.
+
+  - id: raw_track_plot
+    name: 原始轨迹散点图
+    intent:
+      - 用户要求轨迹图、测线点位图或只看飞行轨迹。
+      - 点使用统一颜色，不按磁值着色。
+    steps:
+      - id: track_preview
+        tool: modules/aeromagnetic/tools/plotting/run_from_json.py
+        skill_ref: Plot_pipline
+        job_example: modules/aeromagnetic/tools/plotting/examples/plot-track-scatter-preview.json
+      - id: track_full
+        tool: modules/aeromagnetic/tools/plotting/run_from_json.py
+        skill_ref: Plot_pipline
+        job_example: modules/aeromagnetic/tools/plotting/examples/plot-track-scatter-full.json
+        run_when:
+          - user_requests_full_or_report_output
+    validation:
+      - plot.metadata.image_paths.png exists.
+      - x_field and y_field must exist.
+      - point_size/alpha/show_grid should match multi-file scatter defaults when comparing trajectories.
+
+  - id: multi_flight_plot
+    name: 多文件多架次轨迹叠加图
+    intent:
+      - 用户要求多文件绘图、多架次叠加、按批次/文件名区分轨迹点。
+      - 默认使用 Input/多架次飞行数据 下的 *.txt 测试。
+    steps:
+      - id: multi_batch_preview
+        tool: modules/aeromagnetic/tools/plotting/run_from_json.py
+        skill_ref: scatter-muti
+        job_example: modules/aeromagnetic/tools/plotting/examples/plot-multi-batch-preview.json
+      - id: multi_batch_full
+        tool: modules/aeromagnetic/tools/plotting/run_from_json.py
+        skill_ref: scatter-muti
+        job_example: modules/aeromagnetic/tools/plotting/examples/plot-multi-batch-full.json
+        run_when:
+          - user_requests_full_or_report_output
+    validation:
+      - summary_json exists.
+      - batch_count is greater than one for multi-file tasks.
+      - connect_points must be false unless the user explicitly requests connecting lines.
+      - scatter point size and alpha should stay consistent with track scatter.
+
+  - id: grid_contour_plot
+    name: 已有网格等值线图
+    intent:
+      - 用户已有 grid_csv，直接出等值线图。
+      - 不重复插值，不重复滤波。
+    steps:
+      - id: contour_preview
+        tool: modules/aeromagnetic/tools/plotting/run_from_json.py
+        skill_ref: Plot_pipline
+        job_example: modules/aeromagnetic/tools/plotting/examples/plot-contour-preview.json
+      - id: contour_full
+        tool: modules/aeromagnetic/tools/plotting/run_from_json.py
+        skill_ref: Plot_pipline
+        job_example: modules/aeromagnetic/tools/plotting/examples/plot-contour-full.json
+        run_when:
+          - user_requests_full_or_report_output
+    validation:
+      - plot.plot.image_paths.png exists.
+      - full and preview use the same fill_colormap unless the user changes it.
+      - contour_highlight_values should remain null unless major/highlight contours are explicitly requested.
+
+  - id: filter_interpolate_contour
+    name: 滤波插值等值线图
+    intent:
+      - 用户从原始点数据出正式等值线成果，同时要求先滤波。
+      - 这是完整生产链路：点表滤波 -> 插值网格 -> 等值线绘图。
+    steps:
+      - id: filtering
+        tool: modules/aeromagnetic/tools/filtering/run_from_json.py
+        skill_ref: Filtering-skills
+        job_example: modules/aeromagnetic/tools/filtering/examples/filter-series-median.json
+      - id: interpolation
+        tool: modules/aeromagnetic/tools/interpolation/run_from_json.py
+        skill_ref: interpolation-json
+        input_from: filtering.output.csv
+        job_example: modules/aeromagnetic/tools/interpolation/examples/interpolate-hc-single.json
+      - id: contour_plot
+        tool: modules/aeromagnetic/tools/plotting/run_from_json.py
+        skill_ref: Plot_pipline
+        input_from: interpolation.output.csv
+        job_examples:
+          - modules/aeromagnetic/tools/plotting/examples/plot-contour-preview.json
+          - modules/aeromagnetic/tools/plotting/examples/plot-contour-full.json
+    validation:
+      - each step uses the previous step output as input.
+      - final contour PNG exists.
+      - workflow provenance records all job files and step outputs.
+
+  - id: line_plot
+    name: 单字段或多字段折线图
+    intent:
+      - 用户要求曲线图、剖面图、单字段或多字段折线对比。
+      - 多层折线使用 options.y_cols；分组折线使用 options.group_col。
+    steps:
+      - id: line_preview
+        tool: modules/aeromagnetic/tools/plotting/run_from_json.py
+        skill_ref: Plot_pipline
+        job_example: modules/aeromagnetic/tools/plotting/examples/plot-line-preview.json
+      - id: line_full
+        tool: modules/aeromagnetic/tools/plotting/run_from_json.py
+        skill_ref: Plot_pipline
+        job_example: modules/aeromagnetic/tools/plotting/examples/plot-line-full.json
+        run_when:
+          - user_requests_full_or_interactive_output
+    validation:
+      - image output exists.
+      - when outputs.html is declared, HTML exists and series_count matches y_cols or group count.
+
+steps:
+  - id: filtering
+    type: tool
+    ref: modules/aeromagnetic/tools/filtering/run_from_json.py
+    skill_ref: Filtering-skills
+    version: v0.1.0
+    required: false
+    depends_on: []
+    job_examples:
+      - modules/aeromagnetic/tools/filtering/examples/filter-series-median.json
+      - modules/aeromagnetic/tools/filtering/examples/filter-grid-gaussian.json
+    skip_if:
+      - no_filtering_requested
+      - input_already_filtered_and_user_accepts
+    allow_human_review: true
+
+  - id: interpolation
+    type: tool
+    ref: modules/aeromagnetic/tools/interpolation/run_from_json.py
+    skill_ref: interpolation-json
+    version: v0.1.0
+    required: false
+    depends_on:
+      - filtering
+    job_examples:
+      - modules/aeromagnetic/tools/interpolation/examples/interpolate-hc-single.json
+      - modules/aeromagnetic/tools/interpolation/examples/interpolate-hc-all.json
+    skip_if:
+      - grid_csv_already_available
+      - interpolation_not_requested
+    allow_human_review: true
+
+  - id: plotting
+    type: tool
+    ref: modules/aeromagnetic/tools/plotting/run_from_json.py
+    skill_ref: Plot_pipline
+    version: v0.1.0
+    required: true
+    depends_on:
+      - interpolation
+    job_examples:
+      - modules/aeromagnetic/tools/plotting/examples/plot-contour-preview.json
+      - modules/aeromagnetic/tools/plotting/examples/plot-contour-full.json
+      - modules/aeromagnetic/tools/plotting/examples/data-extract-preview.json
+    skip_if: []
+    allow_human_review: true
+
+global_rules:
+  - Raw data under Input/ is read-only by default.
+  - Irreversible actions require human confirmation.
+  - Every tool must run from a JSON job file.
+  - Every step must log input, parameters, output, status and errors.
+  - Web and Agent must not call files under operators/ directly.
+  - Skills describe judging and orchestration; they do not implement algorithms.
+  - Declared outputs.* image paths are authoritative; workflow validation must check these exact files.
+  - Plotting steps must verify plot.metadata.image_paths, style metadata and non-empty artifacts before reporting success.
+  - Missing value fields must be fixed by using available standardized columns from the tool error or preflight header scan.
+
+plotting_decision_rules:
+  value_field_selection:
+    - If a table contains plot_value, use plot_value for processed-value plots.
+    - If preprocessing_data.csv has no plot_value, select the requested magnetic column explicitly; common candidates are Mag0, MagF0, MagComp0 and MagCompFilter0.
+    - Do not guess between multiple magnetic columns unless the user or test case identifies the intended one.
+  output_validation:
+    - Check every declared outputs image key exists after the plotting tool returns.
+    - Treat files written only under Output/pipeline_scatter as a fallback artifact, not as success for a declared-output job.
+    - For manual style cases, compare requested style options with returned plot metadata.
+  utf8_handling:
+    - Write job JSON as UTF-8.
+    - Prefer summary JSON/file checks over console text when PowerShell displays non-ASCII text incorrectly.
+
+provenance:
+  required: true
+  fields:
+    - workflow_id
+    - workflow_version
+    - input_files
+    - job_files
+    - parameter_set
+    - step_outputs
+    - execution_log
+
+tests:
+  - filtering_example_runs_with_Input_data
+  - interpolation_example_runs_with_Input_data
+  - plotting_example_runs_with_Input_data
+  - skill_docs_have_orchestration_sections
+  - web_agent_consistency
+  - declared_plot_outputs_are_created
+  - manual_colormap_is_preserved_in_metadata
+  - missing_column_errors_list_available_columns

@@ -1,0 +1,51 @@
+{
+  "window.title": "${activeEditorShort}${separator}${rootName}",
+  "python.defaultInterpreterPath": "/home/djk/miniconda3/envs/deerflow-agent/bin/python",
+  "python.terminal.activateEnvironment": true,
+  "python.analysis.extraPaths": [
+    "${workspaceFolder}/backend",
+    "${workspaceFolder}/backend/packages/harness"
+  ],
+  "python.testing.pytestEnabled": true,
+  "python.testing.pytestArgs": ["backend/tests"],
+  "files.watcherExclude": {
+    "**/.git/**": true,
+    "**/.next/**": true,
+    "**/.venv/**": true,
+    "**/node_modules/**": true,
+    "**/__pycache__/**": true
+  },
+  "search.exclude": {
+    "**/.next": true,
+    "**/.venv": true,
+    "**/node_modules": true,
+    "**/__pycache__": true
+  },
+  "ruff.importStrategy": "fromEnvironment",
+  "ruff.path": ["/home/djk/miniconda3/envs/deerflow-agent/bin/ruff"],
+  "terminal.integrated.env.linux": {
+    "PATH": "/home/djk/miniconda3/envs/deerflow-agent/bin:/home/djk/.local/bin:${env:PATH}",
+    "PYTHONPATH": "${workspaceFolder}/backend:${workspaceFolder}/backend/packages/harness",
+    "DEER_FLOW_PROJECT_ROOT": "${workspaceFolder}",
+    "UV_PYTHON": "/home/djk/miniconda3/envs/deerflow-agent/bin/python"
+  },
+  "js/ts.tsdk": "frontend/node_modules/typescript/lib",
+  "typescript.tsdk": "frontend/node_modules/typescript/lib",
+  "[python]": {
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.fixAll": "explicit",
+      "source.organizeImports": "explicit"
+    },
+    "editor.defaultFormatter": "charliermarsh.ruff"
+  },
+  "[typescript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[typescriptreact]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[json]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  }
+}

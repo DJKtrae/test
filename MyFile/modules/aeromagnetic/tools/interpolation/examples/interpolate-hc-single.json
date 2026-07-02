@@ -1,0 +1,16 @@
+{
+  "task": "interpolate_grid",
+  "mode": "single",
+  "input_csv": "Input/hc.csv",
+  "output_csv": "Output/aeromagnetic_tools/interpolation/hc_plot_value_grid.csv",
+  "columns": {
+    "x": "x",
+    "y": "y"
+  },
+  "value_column": "plot_value",
+  "method": "cubic",
+  "parameters": {
+    "grid_points_x": 60,
+    "grid_points_y": 60
+  }
+}

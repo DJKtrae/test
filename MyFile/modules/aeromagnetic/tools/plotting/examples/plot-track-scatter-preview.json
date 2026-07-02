@@ -1,0 +1,72 @@
+{
+  "task": "plot_track_scatter",
+  "inputs": {
+    "path": "Input/hc.csv",
+    "sheet": 0
+  },
+  "outputs": {
+    "png": "Output/aeromagnetic_tools/plotting/track_scatter_preview.png"
+  },
+  "options": {
+    "x_field": "x",
+    "y_field": "y",
+    "value_field": "plot_value",
+    "coordinate_mode": "projected",
+    "title": "Track Scatter Preview",
+    "xlabel": "x",
+    "ylabel": "y",
+    "figsize": [
+      8,
+      6
+    ],
+    "dpi": 120,
+    "point_size": 3.0,
+    "color": "#333333",
+    "marker": "o",
+    "alpha": 0.65,
+    "show_grid": false,
+    "equal_aspect": true,
+    "text": {
+      "title": {
+        "fontsize": 12
+      },
+      "axis_label": {
+        "fontsize": 10
+      },
+      "tick": {
+        "fontsize": 8
+      }
+    },
+    "map_elements": {
+      "frame": {
+        "enabled": false
+      },
+      "coordinate_grid": {
+        "enabled": false
+      },
+      "scale_bar": {
+        "enabled": false,
+        "length": 1000,
+        "unit": "m",
+        "label": "1 km",
+        "x_fraction": 0.08,
+        "y_fraction": 0.08,
+        "linewidth": 3.0,
+        "tick_linewidth": 2.1,
+        "tick_height_fraction": 0.01,
+        "label_offset_fraction": 0.025,
+        "numeric_label_offset_fraction": 0.035,
+        "color": "black"
+      },
+      "north_arrow": {
+        "enabled": false
+      },
+      "notes": {
+        "enabled": false
+      }
+    },
+    "image_formats": [
+      "png"
+    ]
+  }
+}

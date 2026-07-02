@@ -1,0 +1,79 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "DeerFlow: Check",
+      "type": "shell",
+      "command": "/home/djk/miniconda3/bin/conda run -n deerflow-agent make check",
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "DeerFlow: Install Dependencies",
+      "type": "shell",
+      "command": "/home/djk/miniconda3/bin/conda run -n deerflow-agent make install",
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "DeerFlow: Start Dev",
+      "type": "shell",
+      "command": "./scripts/start-web-oneclick.sh",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "DeerFlow: Start Dev Daemon",
+      "type": "shell",
+      "command": "./scripts/start-web-oneclick.sh",
+      "group": "build",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "DeerFlow: Start TUI",
+      "type": "shell",
+      "command": "./scripts/start-tui-oneclick.sh",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "DeerFlow: Stop",
+      "type": "shell",
+      "command": "/home/djk/miniconda3/bin/conda run -n deerflow-agent make stop",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "Backend: Pytest",
+      "type": "shell",
+      "command": "cd backend && UV_PYTHON=/home/djk/miniconda3/envs/deerflow-agent/bin/python uv run pytest",
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Frontend: Dev",
+      "type": "shell",
+      "command": "cd frontend && pnpm exec next dev --webpack -H 0.0.0.0 -p 3000",
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    }
+  ]
+}

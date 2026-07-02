@@ -1,0 +1,64 @@
+{
+  "task": "plot_line",
+  "inputs": {
+    "csv": "Input/hc.csv"
+  },
+  "outputs": {
+    "png": "Output/aeromagnetic_tools/plotting/line_full.png",
+    "html": "Output/aeromagnetic_tools/plotting/line_full.html"
+  },
+  "options": {
+    "x_col": "x",
+    "y_col": "plot_value",
+    "y_cols": null,
+    "group_col": null,
+    "title": "Line Final",
+    "xlabel": "X (m)",
+    "ylabel": "Magnetic anomaly (nT)",
+    "figsize": [
+      12,
+      6.5
+    ],
+    "dpi": 300,
+    "line_style": "-",
+    "line_width": 0.8,
+    "line_color": "#2b83ba",
+    "colors": null,
+    "marker": null,
+    "marker_size": 2.5,
+    "markevery": 25,
+    "alpha": 0.95,
+    "smooth": false,
+    "smooth_points": 500,
+    "show_grid": true,
+    "legend": {
+      "enabled": true,
+      "title": null,
+      "location": "best"
+    },
+    "html": {
+      "enabled": true
+    },
+    "xlim": null,
+    "ylim": null,
+    "text": {
+      "title": {
+        "fontsize": 16
+      },
+      "axis_label": {
+        "fontsize": 12
+      },
+      "tick": {
+        "fontsize": 10
+      },
+      "legend": {
+        "fontsize": 9
+      }
+    },
+    "image_formats": [
+      "png",
+      "svg",
+      "pdf"
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "version": "1.0",
+  "benchmark": "deerflow-aeromagnetic",
+  "created_at": "2026-06-29T00:00:00+08:00",
+  "skills": {
+    "planning": {
+      "MagDC contour from X Y point CSV": {
+        "task": "MagDC contour from X Y point CSV",
+        "plan": "Inspect the CSV header first. Use X and Y as coordinates and MagDC as the value column. Path rule: file tools such as ls/write_file should inspect or write project files through /mnt/agent-a/deerflow/...; aeromagnetic tools must receive module-relative job paths such as Output/.../interpolate.json. Never pass /mnt/... or /home/... absolute job paths as job_path. For a full contour output, interpolate point data to a regular grid with IDW, keep the intermediate grid CSV, then plot a 15-level contour or filled contour PNG at 300 DPI. Use compact tool output and debug=false on the successful path."
+      },
+      "smooth existing MagDC contour grid": {
+        "task": "smooth existing MagDC contour grid",
+        "plan": "When the user asks to smooth the contour result, prefer smoothing the interpolated grid instead of modifying raw point observations. Apply gaussian smoothing with sigma=1.0 to the grid value column, preserve the smoothed grid CSV, then redraw the contour with the same level count and DPI unless the user changes them."
+      },
+      "deliver contour image directly": {
+        "task": "deliver contour image directly",
+        "plan": "When the user asks where the picture is or requests the drawing result, embed the generated PNG preview directly in the reply and include the file path. Do not only return a path when an image artifact is available."
+      }
+    },
+    "functional": [
+      {
+        "name": "aeromagnetic_idw_smooth_contour",
+        "document": "Build a smooth aeromagnetic contour map from X/Y/MagDC point data using the known DeerFlow contour trajectory. 中文关键词：航磁 等值线 平滑 滤波 插值 绘图。",
+        "content": "路径硬规则：ls/write_file 等文件工具访问工程文件时用 /mnt/agent-a/deerflow/...；write_file 可以在该挂载下写 job JSON。但调用 aeromagnetic_interpolate/filter/plot 时 job_path 必须传模块相对路径，例如 Output/.../interpolate.json；不要传 /mnt/... 或 /home/... 绝对 job 路径，否则工具会 FileNotFoundError。航磁等值线流程：先读表头确认 X、Y、MagDC；IDW 插值生成规则网格；需要平滑时对插值网格做 gaussian_grid，sigma=1.0；再用 plot_contour_map 绘制 15 级、300 DPI PNG。Read only the first 1-3 rows or header to confirm columns. Keep compact=true and debug=false unless diagnosing a failure.",
+        "tools": [
+          "aeromagnetic_interpolate",
+          "aeromagnetic_filter",
+          "aeromagnetic_plot"
+        ],
+        "metadata": {
+          "source_thread": "68417857-40c0-4abb-8aa8-43cf3b7e75f1",
+          "skill_type": "functional"
+        }
+      },
+      {
+        "name": "aeromagnetic_contour_token_saving_path",
+        "document": "Avoid unnecessary token use during aeromagnetic contour plotting. 中文关键词：航磁 等值线 token 节省 调试 路径。",
+        "content": "航磁绘图省 token 规则：不要读取完整 CSV，不要默认读长文档，不要成功路径 debug=true；只查表头，工具 compact=true；调用航磁工具时 job_path 只用 Output/.../*.json 模块相对路径；如果 job 是通过 /mnt/agent-a 写入的，也要转换成 Output/... 再调用。Do not read full CSV data or long plotting documentation unless required.",
+        "tools": [
+          "read_file",
+          "aeromagnetic_interpolate",
+          "aeromagnetic_filter",
+          "aeromagnetic_plot"
+        ],
+        "metadata": {
+          "source_thread": "68417857-40c0-4abb-8aa8-43cf3b7e75f1",
+          "skill_type": "functional"
+        }
+      }
+    ],
+    "atomic": [
+      {
+        "name": "aeromagnetic_plot",
+        "document": "For contour plots, use task plot_contour_map with grid CSV input when a grid exists. 中文关键词：等值线 网格 绘图。",
+        "content": "等值线绘图参数：已有网格 CSV 时用 plot_contour_map；点 CSV 需要先插值。Use options.x_col, options.y_col, and options.value_col. Prefer 15 levels and 300 DPI for the remembered MagDC contour unless overridden. Report generated PNG paths and embed the image preview.",
+        "tools": [
+          "aeromagnetic_plot"
+        ],
+        "metadata": {
+          "source_thread": "68417857-40c0-4abb-8aa8-43cf3b7e75f1",
+          "skill_type": "atomic"
+        }
+      }
+    ]
+  }
+}

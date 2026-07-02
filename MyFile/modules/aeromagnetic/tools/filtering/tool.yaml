@@ -1,0 +1,42 @@
+tool_id: filtering
+name: 航磁滤波任务脚本
+domain: aeromagnetic
+version: v0.1.0
+
+description: >
+  JSON-driven filtering task runner. This script calls operators under
+  modules/aeromagnetic/operators/filtering.
+
+entrypoint: run_from_json.py
+
+run:
+  command: python modules/aeromagnetic/tools/filtering/run_from_json.py --job <job.json>
+
+supported_tasks:
+  - filtering_job
+
+operator_root: modules/aeromagnetic/operators/filtering
+
+input_contract:
+  data_kind:
+    - series
+    - grid
+  modes:
+    - single
+    - custom
+    - all
+  series_methods:
+    - cleaning/value_range
+    - cleaning/median
+    - cleaning/hampel
+    - cleaning/wavelet_denoise
+    - smoothing/savgol
+    - frequency/butterworth
+  grid_methods:
+    - smoothing/gaussian_grid
+    - smoothing/median_grid
+
+safety:
+  raw_data_read_only: true
+  destructive_actions_require_confirmation: true
+  invalid_records_policy: flag_and_report

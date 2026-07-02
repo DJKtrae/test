@@ -1,0 +1,103 @@
+{
+  "task": "plot_contour_map",
+  "inputs": {
+    "grid_csv": "Input/hc_grid.csv"
+  },
+  "outputs": {
+    "png": "Output/aeromagnetic_tools/plotting/contour_preview.png"
+  },
+  "options": {
+    "x_col": "x",
+    "y_col": "y",
+    "value_col": "value",
+    "title": "Contour Preview",
+    "xlabel": "X",
+    "ylabel": "Y",
+    "colorbar_label": "value",
+    "image_formats": [
+      "png"
+    ],
+    "map_template": "aeromagnetic_contour",
+    "layout": {
+      "figsize": [
+        8,
+        6
+      ],
+      "dpi": 120
+    },
+    "text": {
+      "title": {
+        "fontsize": 12
+      },
+      "axis_label": {
+        "fontsize": 10
+      },
+      "tick": {
+        "fontsize": 8
+      },
+      "contour_label": {
+        "fontsize": 7
+      },
+      "colorbar_label": {
+        "fontsize": 9
+      },
+      "colorbar_tick": {
+        "fontsize": 8
+      }
+    },
+    "fill_levels": {
+      "method": "cumulative_freq",
+      "level_count": 10,
+      "level_values": null,
+      "colors": null
+    },
+    "fill_colormap": "viridis",
+    "contour_lines": {
+      "values": null,
+      "highlight_values": null,
+      "color": "black",
+      "width": 0.45,
+      "highlight_width": 1.0,
+      "label_fmt": null
+    },
+    "map_elements": {
+      "frame": {
+        "enabled": true,
+        "color": "black",
+        "linewidth": 0.8
+      },
+      "coordinate_grid": {
+        "enabled": false
+      },
+      "scale_bar": {
+        "enabled": false,
+        "length": 1000,
+        "unit": "m",
+        "label": "1 km",
+        "x_fraction": 0.08,
+        "y_fraction": 0.08,
+        "linewidth": 3.0,
+        "tick_linewidth": 2.1,
+        "tick_height_fraction": 0.01,
+        "label_offset_fraction": 0.025,
+        "numeric_label_offset_fraction": 0.035,
+        "color": "black"
+      },
+      "north_arrow": {
+        "enabled": false
+      },
+      "notes": {
+        "enabled": false
+      }
+    },
+    "legend": {
+      "enabled": false
+    },
+    "colorbar": {
+      "enabled": true,
+      "label": "value",
+      "unit": "",
+      "orientation": "vertical"
+    }
+  }
+}

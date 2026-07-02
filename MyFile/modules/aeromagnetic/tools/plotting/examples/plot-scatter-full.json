@@ -1,0 +1,113 @@
+{
+  "task": "plot_scatter_values",
+  "inputs": {
+    "values_csv": "Input/hc.csv"
+  },
+  "outputs": {
+    "png": "Output/aeromagnetic_tools/plotting/scatter_full.png"
+  },
+  "options": {
+    "x_col": "x",
+    "y_col": "y",
+    "value_col": "plot_value",
+    "value_mapping": "color",
+    "cmap": "RdBu_r",
+    "title": "Value Scatter Final",
+    "xlabel": "X (m)",
+    "ylabel": "Y (m)",
+    "colorbar_label": "Magnetic anomaly",
+    "point_size": 12,
+    "alpha": 0.9,
+    "clip_quantiles": [
+      0.01,
+      0.99
+    ],
+    "image_formats": [
+      "png",
+      "svg",
+      "pdf"
+    ],
+    "figsize": [
+      12,
+      9
+    ],
+    "dpi": 300,
+    "text": {
+      "title": {
+        "fontsize": 16
+      },
+      "axis_label": {
+        "fontsize": 12
+      },
+      "tick": {
+        "fontsize": 10
+      },
+      "colorbar_label": {
+        "fontsize": 11
+      },
+      "colorbar_tick": {
+        "fontsize": 9
+      },
+      "scale_bar": {
+        "fontsize": 9
+      },
+      "north_arrow": {
+        "fontsize": 12
+      },
+      "notes": {
+        "fontsize": 9
+      }
+    },
+    "map_elements": {
+      "frame": {
+        "enabled": true,
+        "color": "black",
+        "linewidth": 1.2
+      },
+      "coordinate_grid": {
+        "enabled": true,
+        "color": "0.45",
+        "linestyle": "--",
+        "linewidth": 0.55,
+        "alpha": 0.5,
+        "major_interval": 1000,
+        "minor_interval": 500,
+        "show_top": true,
+        "show_right": true,
+        "top_labels": true,
+        "right_labels": true
+      },
+      "scale_bar": {
+        "enabled": true,
+        "length": 1000,
+        "unit": "m",
+        "label": "1 km",
+        "x_fraction": 0.08,
+        "y_fraction": 0.08,
+        "linewidth": 3.0,
+        "tick_linewidth": 2.1,
+        "tick_height_fraction": 0.01,
+        "label_offset_fraction": 0.025,
+        "numeric_label_offset_fraction": 0.035,
+        "color": "black"
+      },
+      "north_arrow": {
+        "enabled": true,
+        "style": "triangle",
+        "x": 0.92,
+        "y": 0.83,
+        "size": 0.08,
+        "color": "black"
+      },
+      "notes": {
+        "enabled": true,
+        "text": "Value scatter from Input/configured input",
+        "x": 0.01,
+        "y": -0.12,
+        "ha": "left",
+        "va": "top",
+        "color": "0.15"
+      }
+    }
+  }
+}

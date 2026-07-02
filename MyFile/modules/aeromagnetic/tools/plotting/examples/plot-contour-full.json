@@ -1,0 +1,152 @@
+{
+  "task": "plot_contour_map",
+  "inputs": {
+    "grid_csv": "Input/hc_grid.csv"
+  },
+  "outputs": {
+    "png": "Output/aeromagnetic_tools/plotting/contour_full.png"
+  },
+  "options": {
+    "x_col": "x",
+    "y_col": "y",
+    "value_col": "value",
+    "title": "Contour Final",
+    "xlabel": "X (m)",
+    "ylabel": "Y (m)",
+    "colorbar_label": "Magnetic anomaly",
+    "image_formats": [
+      "png",
+      "svg",
+      "pdf"
+    ],
+    "map_template": "aeromagnetic_contour",
+    "layout": {
+      "figsize": [
+        12,
+        9
+      ],
+      "dpi": 300
+    },
+    "text": {
+      "title": {
+        "fontsize": 16
+      },
+      "axis_label": {
+        "fontsize": 12
+      },
+      "tick": {
+        "fontsize": 10
+      },
+      "contour_label": {
+        "fontsize": 8
+      },
+      "colorbar_label": {
+        "fontsize": 11
+      },
+      "colorbar_tick": {
+        "fontsize": 9
+      },
+      "legend": {
+        "fontsize": 9
+      },
+      "scale_bar": {
+        "fontsize": 9
+      },
+      "north_arrow": {
+        "fontsize": 12
+      },
+      "notes": {
+        "fontsize": 9
+      }
+    },
+    "fill_levels": {
+      "method": "cumulative_freq",
+      "level_count": 15,
+      "level_values": null,
+      "colors": null
+    },
+    "fill_colormap": "viridis",
+    "contour_lines": {
+      "values": null,
+      "highlight_values": null,
+      "color": "black",
+      "width": 0.45,
+      "highlight_width": 1.0,
+      "label_fmt": null
+    },
+    "map_elements": {
+      "frame": {
+        "enabled": true,
+        "color": "black",
+        "linewidth": 1.2
+      },
+      "coordinate_grid": {
+        "enabled": true,
+        "color": "0.45",
+        "linestyle": "--",
+        "linewidth": 0.55,
+        "alpha": 0.5,
+        "major_interval": 1000,
+        "minor_interval": 500,
+        "show_top": true,
+        "show_right": true,
+        "top_labels": true,
+        "right_labels": true
+      },
+      "scale_bar": {
+        "enabled": true,
+        "length": 1000,
+        "unit": "m",
+        "label": "1 km",
+        "x_fraction": 0.08,
+        "y_fraction": 0.08,
+        "linewidth": 3.0,
+        "tick_linewidth": 2.1,
+        "tick_height_fraction": 0.01,
+        "label_offset_fraction": 0.025,
+        "numeric_label_offset_fraction": 0.035,
+        "color": "black",
+        "numeric_label": null
+      },
+      "north_arrow": {
+        "enabled": true,
+        "style": "triangle",
+        "x": 0.92,
+        "y": 0.83,
+        "size": 0.08,
+        "color": "black"
+      },
+      "notes": {
+        "enabled": true,
+        "text": [
+          "Data: configured grid CSV",
+          "Preview before report use is required"
+        ],
+        "x": 0.01,
+        "y": -0.12,
+        "ha": "left",
+        "va": "top",
+        "color": "0.15"
+      }
+    },
+    "legend": {
+      "enabled": false,
+      "title": null,
+      "loc": "upper left",
+      "frameon": true,
+      "base_label": "Contour",
+      "major_label": null,
+      "highlight_label": null
+    },
+    "colorbar": {
+      "enabled": true,
+      "label": "Magnetic anomaly",
+      "unit": "nT",
+      "orientation": "vertical",
+      "ticks": null,
+      "tick_labels": null,
+      "pad": 0.15,
+      "fraction": "4%"
+    }
+  }
+}

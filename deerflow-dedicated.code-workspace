@@ -1,0 +1,81 @@
+{
+  "folders": [
+    {
+      "name": "DeerFlow",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "python.defaultInterpreterPath": "/home/djk/miniconda3/envs/deerflow-agent/bin/python",
+    "python.terminal.activateEnvironment": true,
+    "python.analysis.extraPaths": [
+      "${workspaceFolder:DeerFlow}/backend",
+      "${workspaceFolder:DeerFlow}/backend/packages/harness"
+    ],
+    "python.testing.pytestEnabled": true,
+    "python.testing.pytestArgs": [
+      "backend/tests"
+    ],
+    "terminal.integrated.env.linux": {
+      "PATH": "/home/djk/miniconda3/envs/deerflow-agent/bin:/home/djk/.local/bin:${env:PATH}",
+      "PYTHONPATH": "${workspaceFolder:DeerFlow}/backend:${workspaceFolder:DeerFlow}/backend/packages/harness",
+      "DEER_FLOW_PROJECT_ROOT": "${workspaceFolder:DeerFlow}",
+      "UV_PYTHON": "/home/djk/miniconda3/envs/deerflow-agent/bin/python"
+    },
+    "files.watcherExclude": {
+      "**/.git/**": true,
+      "**/.next/**": true,
+      "**/.venv/**": true,
+      "**/node_modules/**": true,
+      "**/__pycache__/**": true
+    },
+    "search.exclude": {
+      "**/.next": true,
+      "**/.venv": true,
+      "**/node_modules": true,
+      "**/__pycache__": true
+    },
+    "ruff.importStrategy": "fromEnvironment",
+    "ruff.path": [
+      "/home/djk/miniconda3/envs/deerflow-agent/bin/ruff"
+    ],
+    "typescript.tsdk": "frontend/node_modules/typescript/lib"
+  },
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "name": "Gateway: Uvicorn (deerflow-agent)",
+        "type": "debugpy",
+        "request": "launch",
+        "module": "uvicorn",
+        "args": [
+          "app.gateway.app:app",
+          "--host",
+          "0.0.0.0",
+          "--port",
+          "8001",
+          "--reload"
+        ],
+        "cwd": "${workspaceFolder:DeerFlow}/backend",
+        "console": "integratedTerminal",
+        "env": {
+          "PATH": "/home/djk/miniconda3/envs/deerflow-agent/bin:/home/djk/.local/bin:${env:PATH}",
+          "PYTHONPATH": "${workspaceFolder:DeerFlow}/backend:${workspaceFolder:DeerFlow}/backend/packages/harness",
+          "DEER_FLOW_PROJECT_ROOT": "${workspaceFolder:DeerFlow}",
+          "UV_PYTHON": "/home/djk/miniconda3/envs/deerflow-agent/bin/python"
+        },
+        "justMyCode": false
+      }
+    ]
+  },
+  "extensions": {
+    "recommendations": [
+      "ms-python.python",
+      "ms-python.debugpy",
+      "charliermarsh.ruff",
+      "esbenp.prettier-vscode",
+      "dbaeumer.vscode-eslint"
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "mode": "single",
+  "input": {
+    "path": "Input/hc_grid.csv",
+    "data_kind": "grid",
+    "columns": {
+      "x": "x",
+      "y": "y"
+    },
+    "value_column": "value"
+  },
+  "output": {
+    "path": "Output/aeromagnetic_tools/filtering/grid_gaussian.csv"
+  },
+  "steps": [
+    {
+      "category": "smoothing",
+      "method": "gaussian_grid",
+      "options": {
+        "sigma": 1.0
+      }
+    }
+  ]
+}

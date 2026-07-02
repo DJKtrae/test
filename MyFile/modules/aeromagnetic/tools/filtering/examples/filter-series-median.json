@@ -1,0 +1,20 @@
+{
+  "mode": "single",
+  "input": {
+    "path": "Input/hc.csv",
+    "data_kind": "series",
+    "value_column": "plot_value"
+  },
+  "output": {
+    "path": "Output/aeromagnetic_tools/filtering/series_median.csv"
+  },
+  "steps": [
+    {
+      "category": "cleaning",
+      "method": "median",
+      "options": {
+        "kernel_size": 3
+      }
+    }
+  ]
+}

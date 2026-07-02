@@ -1,0 +1,28 @@
+tool_id: interpolation
+name: 航磁插值任务脚本
+domain: aeromagnetic
+version: v0.1.0
+
+description: >
+  JSON-driven interpolation task runner. This script calls interpolation
+  operators under modules/aeromagnetic/operators/plot_pipline/plotting_functions.
+
+entrypoint: run_from_json.py
+
+run:
+  command: python modules/aeromagnetic/tools/interpolation/run_from_json.py --job <job.json>
+
+supported_tasks:
+  - interpolate_grid
+
+supported_modes:
+  - single
+  - custom
+  - all
+
+operator_root: modules/aeromagnetic/operators/plot_pipline
+
+safety:
+  raw_data_read_only: true
+  destructive_actions_require_confirmation: true
+  invalid_records_policy: flag_and_report

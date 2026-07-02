@@ -1,0 +1,50 @@
+tool_id: plotting
+name: 航磁绘图任务脚本
+domain: aeromagnetic
+version: v0.1.0
+
+description: >
+  JSON-driven plotting task runner. This script calls operators under
+  modules/aeromagnetic/operators/plot_pipline without exposing operators to
+  Agent or Web.
+
+entrypoint: run_from_json.py
+
+run:
+  command: python modules/aeromagnetic/tools/plotting/run_from_json.py --job <job.json>
+
+supported_tasks:
+  - data_extract
+  - generate_contour_outputs_from_raw_table_job
+  - plot_contour_map
+  - plot_scatter_values
+  - plot_track_scatter
+  - plot_original_sample_scatter
+  - plot_line
+  - plot_multi_batch_scatter
+
+output_contract:
+  image_keys:
+    - png
+  rules:
+    - outputs.png is the base image path for all static image exports.
+    - Additional static formats must be requested with options.image_formats, for example ["png", "svg"].
+    - Do not declare outputs.svg, outputs.pdf, outputs.jpg, outputs.jpeg, or outputs.image_formats.
+    - Summary metadata must report actual generated paths under plot.metadata.image_paths.
+    - Plot style options must be preserved in summary metadata or fail explicitly when unsupported.
+    - Non-image outputs such as outputs.html and outputs.summary_json are allowed for tasks that support them.
+
+field_contract:
+  missing_column_error: Include requested column and available standardized columns.
+  preprocessing_value_candidates:
+    - Mag0
+    - MagF0
+    - MagComp0
+    - MagCompFilter0
+
+operator_root: modules/aeromagnetic/operators/plot_pipline
+
+safety:
+  raw_data_read_only: true
+  destructive_actions_require_confirmation: true
+  invalid_records_policy: flag_and_report

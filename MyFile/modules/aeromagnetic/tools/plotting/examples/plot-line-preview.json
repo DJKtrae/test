@@ -1,0 +1,58 @@
+{
+  "task": "plot_line",
+  "inputs": {
+    "csv": "Input/hc.csv"
+  },
+  "outputs": {
+    "png": "Output/aeromagnetic_tools/plotting/line_preview.png"
+  },
+  "options": {
+    "x_col": "x",
+    "y_col": "plot_value",
+    "y_cols": null,
+    "group_col": null,
+    "title": "Line Preview",
+    "xlabel": "x",
+    "ylabel": "plot_value",
+    "figsize": [
+      8,
+      4.5
+    ],
+    "dpi": 120,
+    "line_style": "-",
+    "line_width": 0.6,
+    "line_color": "#2b83ba",
+    "colors": null,
+    "marker": null,
+    "marker_size": 3.0,
+    "markevery": null,
+    "alpha": 0.92,
+    "smooth": false,
+    "smooth_points": 300,
+    "show_grid": true,
+    "legend": {
+      "enabled": false,
+      "title": null,
+      "location": "best"
+    },
+    "xlim": null,
+    "ylim": null,
+    "text": {
+      "title": {
+        "fontsize": 12
+      },
+      "axis_label": {
+        "fontsize": 10
+      },
+      "tick": {
+        "fontsize": 8
+      },
+      "legend": {
+        "fontsize": 8
+      }
+    },
+    "image_formats": [
+      "png"
+    ]
+  }
+}

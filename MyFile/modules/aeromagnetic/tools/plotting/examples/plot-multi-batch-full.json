@@ -1,0 +1,39 @@
+{
+  "task": "plot_multi_batch_scatter",
+  "inputs": {
+    "data_dir": "Input/多架次飞行数据",
+    "glob": "*.txt",
+    "recursive": false
+  },
+  "outputs": {
+    "png": "Output/aeromagnetic_tools/plotting/multi_batch_full.png",
+    "html": "Output/aeromagnetic_tools/plotting/multi_batch_full.html",
+    "summary_json": "Output/aeromagnetic_tools/plotting/multi_batch_full.summary.json"
+  },
+  "options": {
+    "coordinate_mode": "projected",
+    "x_col": "X",
+    "y_col": "Y",
+    "label_from": "stem",
+    "title": "Multi Batch Scatter Final",
+    "xlabel": "X (m)",
+    "ylabel": "Y (m)",
+    "point_size": 4.5,
+    "line_width": 0.0,
+    "alpha": 0.75,
+    "connect_points": false,
+    "show_grid": false,
+    "equal_aspect": true,
+    "max_points_per_batch": 3000,
+    "image_formats": [
+      "png",
+      "svg",
+      "pdf"
+    ],
+    "figsize": [
+      12,
+      9
+    ],
+    "dpi": 300
+  }
+}

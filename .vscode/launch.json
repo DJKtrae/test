@@ -1,0 +1,43 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Gateway: Uvicorn (deerflow-agent)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": [
+        "app.gateway.app:app",
+        "--host",
+        "0.0.0.0",
+        "--port",
+        "8001",
+        "--reload"
+      ],
+      "cwd": "${workspaceFolder}/backend",
+      "console": "integratedTerminal",
+      "env": {
+        "PATH": "/home/djk/miniconda3/envs/deerflow-agent/bin:/home/djk/.local/bin:${env:PATH}",
+        "PYTHONPATH": "${workspaceFolder}/backend:${workspaceFolder}/backend/packages/harness",
+        "DEER_FLOW_PROJECT_ROOT": "${workspaceFolder}",
+        "UV_PYTHON": "/home/djk/miniconda3/envs/deerflow-agent/bin/python"
+      },
+      "justMyCode": false
+    },
+    {
+      "name": "Lead Agent Debug (deerflow-agent)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/backend/debug.py",
+      "cwd": "${workspaceFolder}/backend",
+      "console": "integratedTerminal",
+      "env": {
+        "PATH": "/home/djk/miniconda3/envs/deerflow-agent/bin:/home/djk/.local/bin:${env:PATH}",
+        "PYTHONPATH": "${workspaceFolder}/backend:${workspaceFolder}/backend/packages/harness",
+        "DEER_FLOW_PROJECT_ROOT": "${workspaceFolder}",
+        "UV_PYTHON": "/home/djk/miniconda3/envs/deerflow-agent/bin/python"
+      },
+      "justMyCode": false
+    }
+  ]
+}

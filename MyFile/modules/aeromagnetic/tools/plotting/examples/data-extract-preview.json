@@ -1,0 +1,18 @@
+{
+  "task": "data_extract",
+  "inputs": {
+    "path": "Input/hc.csv",
+    "sheet": 0
+  },
+  "outputs": {
+    "dir": "Output/aeromagnetic_tools/plotting/data_extract_preview"
+  },
+  "options": {
+    "coordinate_mode": "custom",
+    "index_base": 1,
+    "x": "x",
+    "y": "y",
+    "value": "plot_value",
+    "write_data_tables": true
+  }
+}

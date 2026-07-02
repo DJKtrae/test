@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "model": "Qwen/Qwen3-VL-Embedding-8B",
+  "base_url": "https://api.siliconflow.cn/v1/embeddings",
+  "plan_count": 3,
+  "skill_count": 3,
+  "plan_tasks": [
+    "MagDC contour from X Y point CSV",
+    "smooth existing MagDC contour grid",
+    "deliver contour image directly"
+  ],
+  "plan_text_hashes": [
+    "e97af306851e0d61719bb63e48bf12ea6ee2c2174a92c916ee46f037f6d8b985",
+    "4f48b412fb43b3b234716b8f19f1c8bcb710ee54ecb13f74987761b9128f73fa",
+    "a92d45377876c2fda18e00d2b42acf520610cc4698cb3057e99bd46723ab9fdb"
+  ],
+  "skill_names": [
+    "aeromagnetic_idw_smooth_contour",
+    "aeromagnetic_contour_token_saving_path",
+    "aeromagnetic_plot"
+  ],
+  "skill_types": [
+    "functional",
+    "functional",
+    "atomic"
+  ],
+  "skill_text_hashes": [
+    "de6d53289fc55a73735d89985b858898cdcb0bc3855d3750099f636c12facf20",
+    "bdb7d5d18c2c19bc898fe7919bb5487d17381faac08d6cf0013017a4c0fd1c1e",
+    "65ef30a220b33540c2f69d0cc2239544c34e022297b5966b69d2d8cf27774627"
+  ],
+  "library_path": "/home/djk/桌面/AgentA/deerflow/MyFile/SkillX-main/skillx_db/aeromagnetic-contour/deerflow-memory-68417857/extraction_skill_library.json",
+  "plan_embedding_shape": [
+    3,
+    4096
+  ],
+  "skill_embedding_shape": [
+    3,
+    4096
+  ]
+}

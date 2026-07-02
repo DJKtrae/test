@@ -1,0 +1,72 @@
+{
+  "task": "plot_scatter_values",
+  "inputs": {
+    "values_csv": "Input/hc.csv"
+  },
+  "outputs": {
+    "png": "Output/aeromagnetic_tools/plotting/scatter_preview.png"
+  },
+  "options": {
+    "x_col": "x",
+    "y_col": "y",
+    "value_col": "plot_value",
+    "value_mapping": "color",
+    "cmap": "viridis",
+    "title": "Value Scatter Preview",
+    "point_size": 7,
+    "alpha": 0.82,
+    "image_formats": [
+      "png"
+    ],
+    "figsize": [
+      8,
+      6
+    ],
+    "dpi": 120,
+    "text": {
+      "title": {
+        "fontsize": 12
+      },
+      "axis_label": {
+        "fontsize": 10
+      },
+      "tick": {
+        "fontsize": 8
+      },
+      "colorbar_label": {
+        "fontsize": 9
+      },
+      "colorbar_tick": {
+        "fontsize": 8
+      }
+    },
+    "map_elements": {
+      "frame": {
+        "enabled": false
+      },
+      "coordinate_grid": {
+        "enabled": false
+      },
+      "scale_bar": {
+        "enabled": false,
+        "length": 1000,
+        "unit": "m",
+        "label": "1 km",
+        "x_fraction": 0.08,
+        "y_fraction": 0.08,
+        "linewidth": 3.0,
+        "tick_linewidth": 2.1,
+        "tick_height_fraction": 0.01,
+        "label_offset_fraction": 0.025,
+        "numeric_label_offset_fraction": 0.035,
+        "color": "black"
+      },
+      "north_arrow": {
+        "enabled": false
+      },
+      "notes": {
+        "enabled": false
+      }
+    }
+  }
+}
